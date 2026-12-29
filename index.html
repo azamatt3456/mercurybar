@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#03060e">
+  <meta name="description" content="mercurybar — бар «Меркурий» в Астане (E-15 улица, 3). Барная карта и кухня на одном сайте: разливное пиво, водка, шоты, шурпа, сеты к пенному и блюда на компанию.">
+  <title>mercurybar — Бар «Меркурий» · Бар и кухня | Астана</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Unbounded:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ==================== ШАПКА ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="mercurybar — наверх">
+        <span class="brand-symbol" aria-hidden="true">☿</span>
+        <span class="brand-text">
+          <span class="brand-name" data-brand>mercurybar</span>
+          <span class="brand-sub">Астана · Бар «Меркурий»</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link" href="#bar">Бар</a>
+        <a class="nav-link" href="#kitchen">Кухня</a>
+        <a class="nav-link" href="#gallery">Фото</a>
+        <a class="nav-link" href="#contact">Контакты</a>
+        <a class="nav-link" href="#qr">QR-код</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="phone-pill" data-phone-href="0" href="tel:+77785858181">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.37 2.3.57 3.5.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.57 3.5a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
+          <span class="phone-text" data-phone="0">+7-778-585-8181</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page" id="top">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="kicker">ASTANA · E-15 STREET, 3 · BAR &amp; KITCHEN</div>
+          <h1 class="hero-title">МЕРКУРИЙ<br><span class="chrome">БАР &amp; КУХНЯ</span></h1>
+          <p class="hero-subtitle">Пенное, шоты, горячие первые блюда и щедрые сеты для компании. Всё меню бара и кухни — здесь, на одной странице.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#menu">Открыть меню ↓</a>
+            <a class="btn btn-ghost" data-phone-href="0" href="tel:+77785858181">Забронировать столик</a>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-meta-item"><small>Адрес</small><strong data-address>Астана, E-15 улица, 3</strong></div>
+            <div class="hero-meta-item"><small>Часы</small><strong data-hours>Ежедневно · 16:30 — 03:00</strong></div>
+            <div class="hero-meta-item"><small>Бронь</small><strong><a data-phone="0" href="tel:+77785858181">+7-778-585-8181</a></strong></div>
+          </div>
+        </div>
+
+        <div class="planet-scene" aria-hidden="true">
+          <div class="orbit orbit-1"><span class="orbit-dot"></span></div>
+          <div class="orbit orbit-2"></div>
+          <div class="planet-photo"><img src="assets/hero-cocktails.jpg" alt=""></div>
+          <div class="planet-label top-right">☿ <b>БАР</b> · ПЕННОЕ</div>
+          <div class="planet-label bottom-left"><b>КУХНЯ</b> · ЖАРКОЕ</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== БЕГУЩАЯ СТРОКА ==================== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>MERCURYBAR <i>✦</i> ПИВО РАЗЛИВНОЕ <i>✦</i> ШОТЫ И СЕТЫ <i>✦</i> ШУРПА И ТОМ ЯМ <i>✦</i> СЕТЫ К ПЕННОМУ <i>✦</i> АСТАНА · E-15, 3 <i>✦</i></span>
+        <span>MERCURYBAR <i>✦</i> ПИВО РАЗЛИВНОЕ <i>✦</i> ШОТЫ И СЕТЫ <i>✦</i> ШУРПА И ТОМ ЯМ <i>✦</i> СЕТЫ К ПЕННОМУ <i>✦</i> АСТАНА · E-15, 3 <i>✦</i></span>
+      </div>
+    </div>
+
+    <!-- ==================== МЕНЮ: БАР + КУХНЯ (статическая разметка) ==================== -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">МЕНЮ «МЕРКУРИЯ»</div>
+          <h2 class="section-title">Бар и кухня — вместе</h2>
+          <p class="section-desc">Переключай разделы, ищи по названию или собирай свой заказ: нажимай «+» — список сохранится и его можно показать официанту.</p>
+        </div>
+
+        <div class="mode-switch" id="mode-switch" role="tablist" aria-label="Разделы меню"><button type="button" class="mode-btn active" data-mode="all"><span>✦</span>Всё меню</button><button type="button" class="mode-btn " data-mode="bar"><span>🍺</span>Бар</button><button type="button" class="mode-btn " data-mode="kitchen"><span>🍽</span>Кухня</button></div>
+
+        <div class="menu-controls">
+          <div class="moods" id="moods">
+      <button type="button" class="mood-btn active" data-mood="all">
+        <span>✦</span>Всё меню
+      </button>
+      <button type="button" class="mood-btn " data-mood="beer">
+        <span>🍺</span>К пенному
+      </button>
+      <button type="button" class="mood-btn " data-mood="company">
+        <span>◈</span>Для компании
+      </button>
+      <button type="button" class="mood-btn " data-mood="hot">
+        <span>🔥</span>Горячее
+      </button>
+      <button type="button" class="mood-btn " data-mood="snack">
+        <span>❄</span>Закуски
+      </button>
+      <button type="button" class="mood-btn " data-mood="zero">
+        <span>☾</span>Без алкоголя
+      </button></div>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+            <input id="menu-search" type="search" placeholder="Найти позицию…" aria-label="Поиск по меню">
+          </div>
+        </div>
+
+        <nav class="category-nav" id="category-nav" aria-label="Категории меню"><a class="cat-pill" href="#cat-draft-beer" data-wing="bar">01 · Пиво разливное</a><a class="cat-pill" href="#cat-bottled-beer" data-wing="bar">02 · Пиво бутылочное / баночное</a><a class="cat-pill" href="#cat-wine" data-wing="bar">03 · Вино и вермут</a><a class="cat-pill" href="#cat-vodka" data-wing="bar">04 · Водка</a><a class="cat-pill" href="#cat-shots" data-wing="bar">05 · Шоты</a><a class="cat-pill" href="#cat-shot-sets" data-wing="bar">06 · Сеты шотов</a><a class="cat-pill" href="#cat-cigarettes" data-wing="bar">07 · Сигареты</a><a class="cat-pill" href="#cat-first" data-wing="kitchen">01 · Первые блюда</a><a class="cat-pill" href="#cat-salads" data-wing="kitchen">02 · Салаты</a><a class="cat-pill" href="#cat-snacks" data-wing="kitchen">03 · Закуски</a><a class="cat-pill" href="#cat-hot-snacks" data-wing="kitchen">04 · Горячие закуски</a><a class="cat-pill" href="#cat-sets-to-draft" data-wing="kitchen">05 · Сеты к пенному</a><a class="cat-pill" href="#cat-beer-snacks" data-wing="kitchen">06 · Закуски к пиву</a><a class="cat-pill" href="#cat-beer-sets" data-wing="kitchen">07 · Сеты к пиву</a><a class="cat-pill" href="#cat-hot-dishes" data-wing="kitchen">08 · Горячие блюда</a><a class="cat-pill" href="#cat-company-dishes" data-wing="kitchen">09 · Блюда на компанию</a></nav>
+        <div id="menu-root">
+    <section class="wing" id="bar" data-wing="bar">
+      <div class="wing-head">
+        <div>
+          <div class="section-kicker">01 / БАРНАЯ КАРТА</div>
+          <h2>МЕРКУРИЙ — Бар</h2>
+          <p>Разливное и бутылочное пиво, вино и вермут, водка, шоты и сеты для компании.</p>
+        </div>
+        <div class="wing-badge">☿ МЕРКУРИЙ — Бар</div>
+      </div>
+      
+        <div class="menu-category" id="cat-draft-beer" data-wing="bar" data-cat="draft-beer">
+          <div class="category-banner">
+            <img src="assets/beer-draft.jpg" alt="Пиво разливное" loading="lazy">
+            <div class="category-banner-text">
+              <div class="category-num">01</div>
+              <div class="category-titles">
+                <h3>Пиво разливное</h3>
+                <p>Свежее, с пеной</p>
+              </div>
+            </div>
+          </div>
+          <div class="items-grid">
+            
+              <article class="item-card" data-search="меркурий — бар пиво разливное немецкое  1 390 " data-moods="beer">
+                <div class="item-thumb"><img src="assets/beer-draft.jpg" alt="Немецкое" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Немецкое</h4>
+                      
+                    </div>
+                    <div class="item-price">1 390 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="bar|Немецкое|0" aria-label="Добавить Немецкое">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — бар пиво разливное прага  1 390 " data-moods="beer">
+                <div class="item-thumb"><img src="assets/beer-draft.jpg" alt="Прага" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Прага</h4>
+                      
+                    </div>
+                    <div class="item-price">1 390 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="bar|Прага|0" aria-label="Добавить Прага">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — бар пиво разливное шымкент  1 290 " data-moods="beer">
+                <div class="item-thumb"><img src="assets/beer-draft.jpg" alt="Шымкент" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Шымкент</h4>
+                      
+                    </div>
+                    <div class="item-price">1 290 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="bar|Шымкент|0" aria-label="Добавить Шымкент">+</button>
+                  </div>
+                </div>
+              </article>
+          </div>
+        </div>
+        <div class="menu-category" id="cat-bottled-beer" data-wing="bar" data-cat="bottled-beer">
+          <div class="category-banner">
+            <img src="assets/beer-dark.jpg" alt="Пиво бутылочное / баночное" loading="lazy">
+            <div class="category-banner-text">
+              <div class="category-num">02</div>
+              <div class="category-titles">
+                <h3>Пиво бутылочное / баночное</h3>
+                <p>Холодное</p>
+              </div>
+            </div>
+          </div>
+          <div class="items-grid">
+            
+              <article class="item-card" data-search="меркурий — бар пиво бутылочное / баночное corona  2 900 " data-moods="beer">
+                <div class="item-thumb"><img src="assets/beer-draft.jpg" alt="Corona" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Corona</h4>
+                      
+                    </div>
+                    <div class="item-price">2 900 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="bar|Corona|0" aria-label="Добавить Corona">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — бар пиво бутылочное / баночное chester  2 200 " data-moods="beer">
+                <div class="item-thumb"><img src="assets/beer-dark.jpg" alt="Chester" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Chester</h4>
+                      
+                    </div>
+                    <div class="item-price">2 200 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="bar|Chester|0" aria-label="Добавить Chester">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — бар пиво бутылочное / баночное miller  1 800 / 2 200 " data-moods="beer">
+                <div class="item-thumb"><img src="assets/beer-dark.jpg" alt="Miller" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Miller</h4>
+                      
+                    </div>
+                    <div class="item-price">1 800 / 2 200 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <div class="variants">
+                           <button type="button" class="variant-btn" data-key="bar|Miller|0">
+                             0,33 л · <b>1 800 ₸</b> +
+                           </button>
+                           <button type="button" class="variant-btn" data-key="bar|Miller|1">
+                             0,5 л · <b>2 200 ₸</b> +
+                           </button></div>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — бар пиво бутылочное / баночное bavaria  1 700 " data-moods="beer">
+                <div class="item-thumb"><img src="assets/beer-dark.jpg" alt="Bavaria" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Bavaria</h4>
+                      
+                    </div>
+                    <div class="item-price">1 700 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="bar|Bavaria|0" aria-label="Добавить Bavaria">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — бар пиво бутылочное / баночное безалкогольное  1 500 0.0" data-moods="beer,zero">
+                <div class="item-thumb"><img src="assets/beer-dark.jpg" alt="Безалкогольное" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Безалкогольное</h4>
+                      <div class="item-badges"><span class="badge 0.0">0.0</span></div>
+                    </div>
+                    <div class="item-price">1 500 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="bar|Безалкогольное|0" aria-label="Добавить Безалкогольное">+</button>
+                  </div>
+                </div>
+              </article>
+          </div>
+        </div>
+        <div class="menu-category" id="cat-wine" data-wing="bar" data-cat="wine">
+          <div class="category-banner">
+            <img src="assets/martini.jpg" alt="Вино и вермут" loading="lazy">
+            <div class="category-banner-text">
+              <div class="category-num">03</div>
+              <div class="category-titles">
+                <h3>Вино и вермут</h3>
+                <p>150 мл / 0,5 л</p>
+              </div>
+            </div>
+          </div>
+          <div class="items-grid">
+            
+              <article class="item-card" data-search="меркурий — бар вино и вермут мартини  1 500 / 15 000 " data-moods="">
+                <div class="item-thumb"><img src="assets/martini.jpg" alt="Мартини" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Мартини</h4>
+                      
+                    </div>
+                    <div class="item-price">1 500 / 15 000 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <div class="variants">
+                           <button type="button" class="variant-btn" data-key="bar|Мартини|0">
+                             150 мл · <b>1 500 ₸</b> +
+                           </button>
+                           <button type="button" class="variant-btn" data-key="bar|Мартини|1">
+                             0,5 л · <b>15 000 ₸</b> +
+                           </button></div>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — бар вино и вермут вино красное / белое  1 700 / 9 500 " data-moods="">
+                <div class="item-thumb"><img src="assets/martini.jpg" alt="Вино красное / белое" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Вино красное / белое</h4>
+                      
+                    </div>
+                    <div class="item-price">1 700 / 9 500 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <div class="variants">
+                           <button type="button" class="variant-btn" data-key="bar|Вино красное / белое|0">
+                             150 мл · <b>1 700 ₸</b> +
+                           </button>
+                           <button type="button" class="variant-btn" data-key="bar|Вино красное / белое|1">
+                             0,5 л · <b>9 500 ₸</b> +
+                           </button></div>
+                  </div>
+                </div>
+              </article>
+          </div>
+        </div>
+        <div class="menu-category" id="cat-vodka" data-wing="bar" data-cat="vodka">
+          <div class="category-banner">
+            <img src="assets/vodka.jpg" alt="Водка" loading="lazy">
+            <div class="category-banner-text">
+              <div class="category-num">04</div>
+              <div class="category-titles">
+                <h3>Водка</h3>
+                <p>50 мл / 0,5 л</p>
+              </div>
+            </div>
+          </div>
+          <div class="items-grid">
+            
+              <article class="item-card" data-search="меркурий — бар водка absolut  1 500 / 15 000 hit" data-moods="">
+                <div class="item-thumb"><img src="assets/vodka.jpg" alt="Absolut" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Absolut</h4>
+                      <div class="item-badges"><span class="badge hit">HIT</span></div>
+                    </div>
+                    <div class="item-price">1 500 / 15 000 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <div class="variants">
+                           <button type="button" class="variant-btn" data-key="bar|Absolut|0">
+                             50 мл · <b>1 500 ₸</b> +
+                           </button>
+                           <button type="button" class="variant-btn" data-key="bar|Absolut|1">
+                             0,5 л · <b>15 000 ₸</b> +
+                           </button></div>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — бар водка nemiroff  1 300 / 13 000 " data-moods="">
+                <div class="item-thumb"><img src="assets/vodka.jpg" alt="Nemiroff" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Nemiroff</h4>
+                      
+                    </div>
+                    <div class="item-price">1 300 / 13 000 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <div class="variants">
+                           <button type="button" class="variant-btn" data-key="bar|Nemiroff|0">
+                             50 мл · <b>1 300 ₸</b> +
+                           </button>
+                           <button type="button" class="variant-btn" data-key="bar|Nemiroff|1">
+                             0,5 л · <b>13 000 ₸</b> +
+                           </button></div>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — бар водка хортица  1 200 / 12 000 " data-moods="">
+                <div class="item-thumb"><img src="assets/vodka.jpg" alt="Хортица" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Хортица</h4>
+                      
+                    </div>
+                    <div class="item-price">1 200 / 12 000 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <div class="variants">
+                           <button type="button" class="variant-btn" data-key="bar|Хортица|0">
+                             50 мл · <b>1 200 ₸</b> +
+                           </button>
+                           <button type="button" class="variant-btn" data-key="bar|Хортица|1">
+                             0,5 л · <b>12 000 ₸</b> +
+                           </button></div>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — бар водка казахстан  1 100 / 11 000 " data-moods="">
+                <div class="item-thumb"><img src="assets/vodka.jpg" alt="Казахстан" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Казахстан</h4>
+                      
+                    </div>
+                    <div class="item-price">1 100 / 11 000 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <div class="variants">
+                           <button type="button" class="variant-btn" data-key="bar|Казахстан|0">
+                             50 мл · <b>1 100 ₸</b> +
+                           </button>
+                           <button type="button" class="variant-btn" data-key="bar|Казахстан|1">
+                             0,5 л · <b>11 000 ₸</b> +
+                           </button></div>
+                  </div>
+                </div>
+              </article>
+          </div>
+        </div>
+        <div class="menu-category" id="cat-shots" data-wing="bar" data-cat="shots">
+          <div class="category-banner">
+            <img src="assets/shots.jpg" alt="Шоты" loading="lazy">
+            <div class="category-banner-text">
+              <div class="category-num">05</div>
+              <div class="category-titles">
+                <h3>Шоты</h3>
+                <p>порция / бутылка</p>
+              </div>
+            </div>
+          </div>
+          <div class="items-grid">
+            
+              <article class="item-card" data-search="меркурий — бар шоты текила olmeca  1 990 / 19 900 hit" data-moods="">
+                <div class="item-thumb"><img src="assets/shots.jpg" alt="Текила Olmeca" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Текила Olmeca</h4>
+                      <div class="item-badges"><span class="badge hit">HIT</span></div>
+                    </div>
+                    <div class="item-price">1 990 / 19 900 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <div class="variants">
+                           <button type="button" class="variant-btn" data-key="bar|Текила Olmeca|0">
+                             порция · <b>1 990 ₸</b> +
+                           </button>
+                           <button type="button" class="variant-btn" data-key="bar|Текила Olmeca|1">
+                             бутылка · <b>19 900 ₸</b> +
+                           </button></div>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — бар шоты jägermeister  1 890 / 18 900 " data-moods="">
+                <div class="item-thumb"><img src="assets/shots.jpg" alt="Jägermeister" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Jägermeister</h4>
+                      
+                    </div>
+                    <div class="item-price">1 890 / 18 900 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <div class="variants">
+                           <button type="button" class="variant-btn" data-key="bar|Jägermeister|0">
+                             порция · <b>1 890 ₸</b> +
+                           </button>
+                           <button type="button" class="variant-btn" data-key="bar|Jägermeister|1">
+                             бутылка · <b>18 900 ₸</b> +
+                           </button></div>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — бар шоты ром oakheart  1 890 / 18 900 " data-moods="">
+                <div class="item-thumb"><img src="assets/shots.jpg" alt="Ром Oakheart" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Ром Oakheart</h4>
+                      
+                    </div>
+                    <div class="item-price">1 890 / 18 900 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <div class="variants">
+                           <button type="button" class="variant-btn" data-key="bar|Ром Oakheart|0">
+                             порция · <b>1 890 ₸</b> +
+                           </button>
+                           <button type="button" class="variant-btn" data-key="bar|Ром Oakheart|1">
+                             бутылка · <b>18 900 ₸</b> +
+                           </button></div>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — бар шоты jameson  1 790 / 17 900 " data-moods="">
+                <div class="item-thumb"><img src="assets/shots.jpg" alt="Jameson" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Jameson</h4>
+                      
+                    </div>
+                    <div class="item-price">1 790 / 17 900 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <div class="variants">
+                           <button type="button" class="variant-btn" data-key="bar|Jameson|0">
+                             порция · <b>1 790 ₸</b> +
+                           </button>
+                           <button type="button" class="variant-btn" data-key="bar|Jameson|1">
+                             бутылка · <b>17 900 ₸</b> +
+                           </button></div>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — бар шоты ballantine's  1 590 / 15 900 " data-moods="">
+                <div class="item-thumb"><img src="assets/shots.jpg" alt="Ballantine's" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Ballantine's</h4>
+                      
+                    </div>
+                    <div class="item-price">1 590 / 15 900 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <div class="variants">
+                           <button type="button" class="variant-btn" data-key="bar|Ballantine's|0">
+                             порция · <b>1 590 ₸</b> +
+                           </button>
+                           <button type="button" class="variant-btn" data-key="bar|Ballantine's|1">
+                             бутылка · <b>15 900 ₸</b> +
+                           </button></div>
+                  </div>
+                </div>
+              </article>
+          </div>
+        </div>
+        <div class="menu-category" id="cat-shot-sets" data-wing="bar" data-cat="shot-sets">
+          <div class="category-banner">
+            <img src="assets/shots-pair.jpg" alt="Сеты шотов" loading="lazy">
+            <div class="category-banner-text">
+              <div class="category-num">06</div>
+              <div class="category-titles">
+                <h3>Сеты шотов</h3>
+                <p>на компанию</p>
+              </div>
+            </div>
+          </div>
+          <div class="items-grid">
+            
+              <article class="item-card" data-search="меркурий — бар сеты шотов сет шотов, 8 шт  5 200 company" data-moods="company">
+                <div class="item-thumb"><img src="assets/shots-pair.jpg" alt="Сет шотов, 8 шт" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Сет шотов, 8 шт</h4>
+                      <div class="item-badges"><span class="badge company">COMPANY</span></div>
+                    </div>
+                    <div class="item-price">5 200 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="bar|Сет шотов, 8 шт|0" aria-label="Добавить Сет шотов, 8 шт">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — бар сеты шотов сет шотов, 6 шт  4 100 company" data-moods="company">
+                <div class="item-thumb"><img src="assets/shots-pair.jpg" alt="Сет шотов, 6 шт" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Сет шотов, 6 шт</h4>
+                      <div class="item-badges"><span class="badge company">COMPANY</span></div>
+                    </div>
+                    <div class="item-price">4 100 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="bar|Сет шотов, 6 шт|0" aria-label="Добавить Сет шотов, 6 шт">+</button>
+                  </div>
+                </div>
+              </article>
+          </div>
+        </div>
+        <div class="menu-category" id="cat-cigarettes" data-wing="bar" data-cat="cigarettes">
+          <div class="category-banner">
+            <img src="assets/hero-bar.jpg" alt="Сигареты" loading="lazy">
+            <div class="category-banner-text">
+              <div class="category-num">07</div>
+              <div class="category-titles">
+                <h3>Сигареты</h3>
+                <p>за стойкой</p>
+              </div>
+            </div>
+          </div>
+          <div class="items-grid">
+            
+              <article class="item-card" data-search="меркурий — бар сигареты terra  2 699 " data-moods="">
+                <div class="item-thumb"><img src="assets/hero-bar.jpg" alt="Terra" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Terra</h4>
+                      
+                    </div>
+                    <div class="item-price">2 699 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="bar|Terra|0" aria-label="Добавить Terra">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — бар сигареты vita  2 699 " data-moods="">
+                <div class="item-thumb"><img src="assets/hero-bar.jpg" alt="Vita" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Vita</h4>
+                      
+                    </div>
+                    <div class="item-price">2 699 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="bar|Vita|0" aria-label="Добавить Vita">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — бар сигареты richmond  2 690 " data-moods="">
+                <div class="item-thumb"><img src="assets/hero-bar.jpg" alt="Richmond" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Richmond</h4>
+                      
+                    </div>
+                    <div class="item-price">2 690 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="bar|Richmond|0" aria-label="Добавить Richmond">+</button>
+                  </div>
+                </div>
+              </article>
+          </div>
+        </div>
+    </section>
+    <section class="wing" id="kitchen" data-wing="kitchen">
+      <div class="wing-head">
+        <div>
+          <div class="section-kicker">02 / МЕНЮ КУХНИ</div>
+          <h2>МЕРКУРИЙ — Кухня</h2>
+          <p>Горячие первые блюда, салаты, закуски к пенному и щедрые сеты для компании.</p>
+        </div>
+        <div class="wing-badge">☿ МЕРКУРИЙ — Кухня</div>
+      </div>
+      
+        <div class="menu-category" id="cat-first" data-wing="kitchen" data-cat="first">
+          <div class="category-banner">
+            <img src="assets/soup-shurpa.jpg" alt="Первые блюда" loading="lazy">
+            <div class="category-banner-text">
+              <div class="category-num">01</div>
+              <div class="category-titles">
+                <h3>Первые блюда</h3>
+                <p>Горячее и сытное</p>
+              </div>
+            </div>
+          </div>
+          <div class="items-grid">
+            
+              <article class="item-card" data-search="меркурий — кухня первые блюда шурпа с говядиной  3 590 hit" data-moods="hot">
+                <div class="item-thumb"><img src="assets/soup-shurpa.jpg" alt="Шурпа с говядиной" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Шурпа с говядиной</h4>
+                      <div class="item-badges"><span class="badge hit">HIT</span></div>
+                    </div>
+                    <div class="item-price">3 590 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Шурпа с говядиной|0" aria-label="Добавить Шурпа с говядиной">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня первые блюда том ям с семгой  3 290 " data-moods="hot">
+                <div class="item-thumb"><img src="assets/soup-ramen.jpg" alt="Том Ям с семгой" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Том Ям с семгой</h4>
+                      
+                    </div>
+                    <div class="item-price">3 290 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Том Ям с семгой|0" aria-label="Добавить Том Ям с семгой">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня первые блюда пельмени  2 990 " data-moods="hot">
+                <div class="item-thumb"><img src="assets/soup-shurpa.jpg" alt="Пельмени" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Пельмени</h4>
+                      
+                    </div>
+                    <div class="item-price">2 990 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Пельмени|0" aria-label="Добавить Пельмени">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня первые блюда рамен с курицей  2 590 " data-moods="hot">
+                <div class="item-thumb"><img src="assets/soup-ramen.jpg" alt="Рамен с курицей" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Рамен с курицей</h4>
+                      
+                    </div>
+                    <div class="item-price">2 590 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Рамен с курицей|0" aria-label="Добавить Рамен с курицей">+</button>
+                  </div>
+                </div>
+              </article>
+          </div>
+        </div>
+        <div class="menu-category" id="cat-salads" data-wing="kitchen" data-cat="salads">
+          <div class="category-banner">
+            <img src="assets/salad.jpg" alt="Салаты" loading="lazy">
+            <div class="category-banner-text">
+              <div class="category-num">02</div>
+              <div class="category-titles">
+                <h3>Салаты</h3>
+                <p>Свежие и хрустящие</p>
+              </div>
+            </div>
+          </div>
+          <div class="items-grid">
+            
+              <article class="item-card" data-search="меркурий — кухня салаты хрустящие баклажаны  2 890 " data-moods="snack">
+                <div class="item-thumb"><img src="assets/salad.jpg" alt="Хрустящие баклажаны" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Хрустящие баклажаны</h4>
+                      
+                    </div>
+                    <div class="item-price">2 890 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Хрустящие баклажаны|0" aria-label="Добавить Хрустящие баклажаны">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня салаты малибу  2 890 " data-moods="snack">
+                <div class="item-thumb"><img src="assets/salad.jpg" alt="Малибу" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Малибу</h4>
+                      
+                    </div>
+                    <div class="item-price">2 890 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Малибу|0" aria-label="Добавить Малибу">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня салаты оливье  2 800 " data-moods="snack">
+                <div class="item-thumb"><img src="assets/salad.jpg" alt="Оливье" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Оливье</h4>
+                      
+                    </div>
+                    <div class="item-price">2 800 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Оливье|0" aria-label="Добавить Оливье">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня салаты салат с охотничьими колбасками и фасолью  2 450 " data-moods="snack">
+                <div class="item-thumb"><img src="assets/salad.jpg" alt="Салат с охотничьими колбасками и фасолью" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Салат с охотничьими колбасками и фасолью</h4>
+                      
+                    </div>
+                    <div class="item-price">2 450 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Салат с охотничьими колбасками и фасолью|0" aria-label="Добавить Салат с охотничьими колбасками и фасолью">+</button>
+                  </div>
+                </div>
+              </article>
+          </div>
+        </div>
+        <div class="menu-category" id="cat-snacks" data-wing="kitchen" data-cat="snacks">
+          <div class="category-banner">
+            <img src="assets/snacks-tray.jpg" alt="Закуски" loading="lazy">
+            <div class="category-banner-text">
+              <div class="category-num">03</div>
+              <div class="category-titles">
+                <h3>Закуски</h3>
+                <p>К первому бокалу</p>
+              </div>
+            </div>
+          </div>
+          <div class="items-grid">
+            
+              <article class="item-card" data-search="меркурий — кухня закуски креветки 200 г / 0,5 кг 3 590 / 7 690 hit" data-moods="snack">
+                <div class="item-thumb"><img src="assets/snacks-tray.jpg" alt="Креветки" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Креветки</h4>
+                      <div class="item-badges"><span class="badge hit">HIT</span></div>
+                    </div>
+                    <div class="item-price">3 590 / 7 690 ₸</div>
+                  </div>
+                  <p class="item-desc">200 г / 0,5 кг</p>
+                  <div class="item-bottom">
+                    <div class="variants">
+                           <button type="button" class="variant-btn" data-key="kitchen|Креветки|0">
+                             200 г · <b>3 590 ₸</b> +
+                           </button>
+                           <button type="button" class="variant-btn" data-key="kitchen|Креветки|1">
+                             0,5 кг · <b>7 690 ₸</b> +
+                           </button></div>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня закуски бараньи семечки  3 490 " data-moods="snack">
+                <div class="item-thumb"><img src="assets/snacks-tray.jpg" alt="Бараньи семечки" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Бараньи семечки</h4>
+                      
+                    </div>
+                    <div class="item-price">3 490 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Бараньи семечки|0" aria-label="Добавить Бараньи семечки">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня закуски разносолы  2 980 " data-moods="snack">
+                <div class="item-thumb"><img src="assets/snacks-tray.jpg" alt="Разносолы" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Разносолы</h4>
+                      
+                    </div>
+                    <div class="item-price">2 980 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Разносолы|0" aria-label="Добавить Разносолы">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня закуски сельдь по-русски  2 890 " data-moods="snack">
+                <div class="item-thumb"><img src="assets/snacks-tray.jpg" alt="Сельдь по-русски" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Сельдь по-русски</h4>
+                      
+                    </div>
+                    <div class="item-price">2 890 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Сельдь по-русски|0" aria-label="Добавить Сельдь по-русски">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня закуски ассорти под водку  2 790 hit" data-moods="snack">
+                <div class="item-thumb"><img src="assets/snacks-tray.jpg" alt="Ассорти под водку" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Ассорти под водку</h4>
+                      <div class="item-badges"><span class="badge hit">HIT</span></div>
+                    </div>
+                    <div class="item-price">2 790 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Ассорти под водку|0" aria-label="Добавить Ассорти под водку">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня закуски овощное ассорти  2 690 " data-moods="snack">
+                <div class="item-thumb"><img src="assets/snacks-tray.jpg" alt="Овощное ассорти" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Овощное ассорти</h4>
+                      
+                    </div>
+                    <div class="item-price">2 690 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Овощное ассорти|0" aria-label="Добавить Овощное ассорти">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня закуски картошка по-деревенски  1 990 " data-moods="snack">
+                <div class="item-thumb"><img src="assets/snacks-tray.jpg" alt="Картошка по-деревенски" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Картошка по-деревенски</h4>
+                      
+                    </div>
+                    <div class="item-price">1 990 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Картошка по-деревенски|0" aria-label="Добавить Картошка по-деревенски">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня закуски гренки с курдюком  1 790 " data-moods="snack">
+                <div class="item-thumb"><img src="assets/snacks-tray.jpg" alt="Гренки с курдюком" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Гренки с курдюком</h4>
+                      
+                    </div>
+                    <div class="item-price">1 790 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Гренки с курдюком|0" aria-label="Добавить Гренки с курдюком">+</button>
+                  </div>
+                </div>
+              </article>
+          </div>
+        </div>
+        <div class="menu-category" id="cat-hot-snacks" data-wing="kitchen" data-cat="hot-snacks">
+          <div class="category-banner">
+            <img src="assets/sausages-board.jpg" alt="Горячие закуски" loading="lazy">
+            <div class="category-banner-text">
+              <div class="category-num">04</div>
+              <div class="category-titles">
+                <h3>Горячие закуски</h3>
+                <p>Прямо с гриля</p>
+              </div>
+            </div>
+          </div>
+          <div class="items-grid">
+            
+              <article class="item-card" data-search="меркурий — кухня горячие закуски колбаски куриные  2 990 " data-moods="hot,snack,beer">
+                <div class="item-thumb"><img src="assets/sausages-board.jpg" alt="Колбаски куриные" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Колбаски куриные</h4>
+                      
+                    </div>
+                    <div class="item-price">2 990 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Колбаски куриные|0" aria-label="Добавить Колбаски куриные">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня горячие закуски колбаски говяжьи  2 990 " data-moods="hot,snack,beer">
+                <div class="item-thumb"><img src="assets/sausages-board.jpg" alt="Колбаски говяжьи" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Колбаски говяжьи</h4>
+                      
+                    </div>
+                    <div class="item-price">2 990 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Колбаски говяжьи|0" aria-label="Добавить Колбаски говяжьи">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня горячие закуски картошка по-деревенски с колбаской  2 990 " data-moods="hot,snack,beer">
+                <div class="item-thumb"><img src="assets/sausages-board.jpg" alt="Картошка по-деревенски с колбаской" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Картошка по-деревенски с колбаской</h4>
+                      
+                    </div>
+                    <div class="item-price">2 990 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Картошка по-деревенски с колбаской|0" aria-label="Добавить Картошка по-деревенски с колбаской">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня горячие закуски колбаски мексиканские  2 890 " data-moods="hot,snack,beer">
+                <div class="item-thumb"><img src="assets/sausages-board.jpg" alt="Колбаски мексиканские" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Колбаски мексиканские</h4>
+                      
+                    </div>
+                    <div class="item-price">2 890 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Колбаски мексиканские|0" aria-label="Добавить Колбаски мексиканские">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня горячие закуски кесадилья с курицей  2 590 " data-moods="hot,snack,beer">
+                <div class="item-thumb"><img src="assets/sausages-board.jpg" alt="Кесадилья с курицей" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Кесадилья с курицей</h4>
+                      
+                    </div>
+                    <div class="item-price">2 590 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Кесадилья с курицей|0" aria-label="Добавить Кесадилья с курицей">+</button>
+                  </div>
+                </div>
+              </article>
+          </div>
+        </div>
+        <div class="menu-category" id="cat-sets-to-draft" data-wing="kitchen" data-cat="sets-to-draft">
+          <div class="category-banner">
+            <img src="assets/sausages-beer.jpg" alt="Сеты к пенному" loading="lazy">
+            <div class="category-banner-text">
+              <div class="category-num">05</div>
+              <div class="category-titles">
+                <h3>Сеты к пенному</h3>
+                <p>Большая компания — большой стол</p>
+              </div>
+            </div>
+          </div>
+          <div class="items-grid">
+            
+              <article class="item-card" data-search="меркурий — кухня сеты к пенному ассорти колбасок xxl говяжьи, куриные и мексиканские; с картофельными дольками и маринованным луком 11 990 company hit" data-moods="company,beer">
+                <div class="item-thumb"><img src="assets/sausages-beer.jpg" alt="Ассорти колбасок XXL" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Ассорти колбасок XXL</h4>
+                      <div class="item-badges"><span class="badge company">COMPANY</span><span class="badge hit">HIT</span></div>
+                    </div>
+                    <div class="item-price">11 990 ₸</div>
+                  </div>
+                  <p class="item-desc">говяжьи, куриные и мексиканские; с картофельными дольками и маринованным луком</p>
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Ассорти колбасок XXL|0" aria-label="Добавить Ассорти колбасок XXL">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня сеты к пенному снековый сет сырные палочки и шарики, картофельные дольки, острые крылышки, луковые кольца, ароматные гренки; с соусом 8 590 company" data-moods="company,beer">
+                <div class="item-thumb"><img src="assets/sausages-beer.jpg" alt="Снековый сет" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Снековый сет</h4>
+                      <div class="item-badges"><span class="badge company">COMPANY</span></div>
+                    </div>
+                    <div class="item-price">8 590 ₸</div>
+                  </div>
+                  <p class="item-desc">сырные палочки и шарики, картофельные дольки, острые крылышки, луковые кольца, ароматные гренки; с соусом</p>
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Снековый сет|0" aria-label="Добавить Снековый сет">+</button>
+                  </div>
+                </div>
+              </article>
+          </div>
+        </div>
+        <div class="menu-category" id="cat-beer-snacks" data-wing="kitchen" data-cat="beer-snacks">
+          <div class="category-banner">
+            <img src="assets/wings.jpg" alt="Закуски к пиву" loading="lazy">
+            <div class="category-banner-text">
+              <div class="category-num">06</div>
+              <div class="category-titles">
+                <h3>Закуски к пиву</h3>
+                <p>Хрустит и не надоедает</p>
+              </div>
+            </div>
+          </div>
+          <div class="items-grid">
+            
+              <article class="item-card" data-search="меркурий — кухня закуски к пиву острые куриные крылышки  2 790 hit" data-moods="beer,snack">
+                <div class="item-thumb"><img src="assets/wings.jpg" alt="Острые куриные крылышки" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Острые куриные крылышки</h4>
+                      <div class="item-badges"><span class="badge hit">HIT</span></div>
+                    </div>
+                    <div class="item-price">2 790 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Острые куриные крылышки|0" aria-label="Добавить Острые куриные крылышки">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня закуски к пиву сырные палочки / шарики  2 390 " data-moods="beer,snack">
+                <div class="item-thumb"><img src="assets/wings.jpg" alt="Сырные палочки / шарики" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Сырные палочки / шарики</h4>
+                      
+                    </div>
+                    <div class="item-price">2 390 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Сырные палочки / шарики|0" aria-label="Добавить Сырные палочки / шарики">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня закуски к пиву наггетсы  1 890 " data-moods="beer,snack">
+                <div class="item-thumb"><img src="assets/wings.jpg" alt="Наггетсы" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Наггетсы</h4>
+                      
+                    </div>
+                    <div class="item-price">1 890 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Наггетсы|0" aria-label="Добавить Наггетсы">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня закуски к пиву луковые кольца  1 600 " data-moods="beer,snack">
+                <div class="item-thumb"><img src="assets/wings.jpg" alt="Луковые кольца" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Луковые кольца</h4>
+                      
+                    </div>
+                    <div class="item-price">1 600 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Луковые кольца|0" aria-label="Добавить Луковые кольца">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня закуски к пиву картофельные фри  1 200 " data-moods="beer,snack">
+                <div class="item-thumb"><img src="assets/wings.jpg" alt="Картофельные фри" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Картофельные фри</h4>
+                      
+                    </div>
+                    <div class="item-price">1 200 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Картофельные фри|0" aria-label="Добавить Картофельные фри">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня закуски к пиву картофельные дольки  1 200 " data-moods="beer,snack">
+                <div class="item-thumb"><img src="assets/wings.jpg" alt="Картофельные дольки" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Картофельные дольки</h4>
+                      
+                    </div>
+                    <div class="item-price">1 200 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Картофельные дольки|0" aria-label="Добавить Картофельные дольки">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня закуски к пиву хлебная корзина  1 200 " data-moods="beer,snack">
+                <div class="item-thumb"><img src="assets/wings.jpg" alt="Хлебная корзина" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Хлебная корзина</h4>
+                      
+                    </div>
+                    <div class="item-price">1 200 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Хлебная корзина|0" aria-label="Добавить Хлебная корзина">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня закуски к пиву соус  490 " data-moods="beer,snack">
+                <div class="item-thumb"><img src="assets/wings.jpg" alt="Соус" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Соус</h4>
+                      
+                    </div>
+                    <div class="item-price">490 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Соус|0" aria-label="Добавить Соус">+</button>
+                  </div>
+                </div>
+              </article>
+          </div>
+        </div>
+        <div class="menu-category" id="cat-beer-sets" data-wing="kitchen" data-cat="beer-sets">
+          <div class="category-banner">
+            <img src="assets/company-feast.jpg" alt="Сеты к пиву" loading="lazy">
+            <div class="category-banner-text">
+              <div class="category-num">07</div>
+              <div class="category-titles">
+                <h3>Сеты к пиву</h3>
+                <p>Делить или не делить — решать вам</p>
+              </div>
+            </div>
+          </div>
+          <div class="items-grid">
+            
+              <article class="item-card" data-search="меркурий — кухня сеты к пиву рыбный сет 2 карася и 0,5 сазана 9 900 company" data-moods="company,beer">
+                <div class="item-thumb"><img src="assets/company-feast.jpg" alt="Рыбный сет" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Рыбный сет</h4>
+                      <div class="item-badges"><span class="badge company">COMPANY</span></div>
+                    </div>
+                    <div class="item-price">9 900 ₸</div>
+                  </div>
+                  <p class="item-desc">2 карася и 0,5 сазана</p>
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Рыбный сет|0" aria-label="Добавить Рыбный сет">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня сеты к пиву пьяная курица крылья, колбаски, фри, огурцы, стрипсы, соусы 8 990 company hit" data-moods="company,beer">
+                <div class="item-thumb"><img src="assets/company-feast.jpg" alt="Пьяная курица" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Пьяная курица</h4>
+                      <div class="item-badges"><span class="badge company">COMPANY</span><span class="badge hit">HIT</span></div>
+                    </div>
+                    <div class="item-price">8 990 ₸</div>
+                  </div>
+                  <p class="item-desc">крылья, колбаски, фри, огурцы, стрипсы, соусы</p>
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Пьяная курица|0" aria-label="Добавить Пьяная курица">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня сеты к пиву пахнет жареным пельмени, гренки, куриные колбаски, фри 4 990 company" data-moods="company,beer">
+                <div class="item-thumb"><img src="assets/company-feast.jpg" alt="Пахнет жареным" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Пахнет жареным</h4>
+                      <div class="item-badges"><span class="badge company">COMPANY</span></div>
+                    </div>
+                    <div class="item-price">4 990 ₸</div>
+                  </div>
+                  <p class="item-desc">пельмени, гренки, куриные колбаски, фри</p>
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Пахнет жареным|0" aria-label="Добавить Пахнет жареным">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня сеты к пиву охотничий чебуреки, хрустящие фри, сырные палочки и чипсы из лаваша 3 990 company" data-moods="company,beer">
+                <div class="item-thumb"><img src="assets/company-feast.jpg" alt="Охотничий" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Охотничий</h4>
+                      <div class="item-badges"><span class="badge company">COMPANY</span></div>
+                    </div>
+                    <div class="item-price">3 990 ₸</div>
+                  </div>
+                  <p class="item-desc">чебуреки, хрустящие фри, сырные палочки и чипсы из лаваша</p>
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Охотничий|0" aria-label="Добавить Охотничий">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня сеты к пиву сет с фисташками фисташки, чечил, хрустящие чипсы, арахис и курт 3 590 company" data-moods="company,beer">
+                <div class="item-thumb"><img src="assets/company-feast.jpg" alt="Сет с фисташками" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Сет с фисташками</h4>
+                      <div class="item-badges"><span class="badge company">COMPANY</span></div>
+                    </div>
+                    <div class="item-price">3 590 ₸</div>
+                  </div>
+                  <p class="item-desc">фисташки, чечил, хрустящие чипсы, арахис и курт</p>
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Сет с фисташками|0" aria-label="Добавить Сет с фисташками">+</button>
+                  </div>
+                </div>
+              </article>
+          </div>
+        </div>
+        <div class="menu-category" id="cat-hot-dishes" data-wing="kitchen" data-cat="hot-dishes">
+          <div class="category-banner">
+            <img src="assets/fish.jpg" alt="Горячие блюда" loading="lazy">
+            <div class="category-banner-text">
+              <div class="category-num">08</div>
+              <div class="category-titles">
+                <h3>Горячие блюда</h3>
+                <p>Основное</p>
+              </div>
+            </div>
+          </div>
+          <div class="items-grid">
+            
+              <article class="item-card" data-search="меркурий — кухня горячие блюда жареный сазан  4 490 / 7 990 hit" data-moods="hot">
+                <div class="item-thumb"><img src="assets/fish.jpg" alt="Жареный сазан" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Жареный сазан</h4>
+                      <div class="item-badges"><span class="badge hit">HIT</span></div>
+                    </div>
+                    <div class="item-price">4 490 / 7 990 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <div class="variants">
+                           <button type="button" class="variant-btn" data-key="kitchen|Жареный сазан|0">
+                             0,5 кг · <b>4 490 ₸</b> +
+                           </button>
+                           <button type="button" class="variant-btn" data-key="kitchen|Жареный сазан|1">
+                             1 кг · <b>7 990 ₸</b> +
+                           </button></div>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня горячие блюда фетучини с семгой  3 590 " data-moods="hot">
+                <div class="item-thumb"><img src="assets/fish.jpg" alt="Фетучини с семгой" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Фетучини с семгой</h4>
+                      
+                    </div>
+                    <div class="item-price">3 590 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Фетучини с семгой|0" aria-label="Добавить Фетучини с семгой">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня горячие блюда фетучини с курицей и грибами  2 990 " data-moods="hot">
+                <div class="item-thumb"><img src="assets/fish.jpg" alt="Фетучини с курицей и грибами" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Фетучини с курицей и грибами</h4>
+                      
+                    </div>
+                    <div class="item-price">2 990 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Фетучини с курицей и грибами|0" aria-label="Добавить Фетучини с курицей и грибами">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня горячие блюда фрикасе с курицей  2 990 " data-moods="hot">
+                <div class="item-thumb"><img src="assets/fish.jpg" alt="Фрикасе с курицей" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Фрикасе с курицей</h4>
+                      
+                    </div>
+                    <div class="item-price">2 990 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Фрикасе с курицей|0" aria-label="Добавить Фрикасе с курицей">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня горячие блюда курица с овощами подаётся с рисом 2 890 " data-moods="hot">
+                <div class="item-thumb"><img src="assets/fish.jpg" alt="Курица с овощами" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Курица с овощами</h4>
+                      
+                    </div>
+                    <div class="item-price">2 890 ₸</div>
+                  </div>
+                  <p class="item-desc">подаётся с рисом</p>
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Курица с овощами|0" aria-label="Добавить Курица с овощами">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня горячие блюда жареные пельмени  2 890 " data-moods="hot">
+                <div class="item-thumb"><img src="assets/fish.jpg" alt="Жареные пельмени" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Жареные пельмени</h4>
+                      
+                    </div>
+                    <div class="item-price">2 890 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Жареные пельмени|0" aria-label="Добавить Жареные пельмени">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня горячие блюда чебуреки  2 690 " data-moods="hot">
+                <div class="item-thumb"><img src="assets/fish.jpg" alt="Чебуреки" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Чебуреки</h4>
+                      
+                    </div>
+                    <div class="item-price">2 690 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Чебуреки|0" aria-label="Добавить Чебуреки">+</button>
+                  </div>
+                </div>
+              </article>
+          </div>
+        </div>
+        <div class="menu-category" id="cat-company-dishes" data-wing="kitchen" data-cat="company-dishes">
+          <div class="category-banner">
+            <img src="assets/steak.jpg" alt="Блюда на компанию" loading="lazy">
+            <div class="category-banner-text">
+              <div class="category-num">09</div>
+              <div class="category-titles">
+                <h3>Блюда на компанию</h3>
+                <p>Главное за столом</p>
+              </div>
+            </div>
+          </div>
+          <div class="items-grid">
+            
+              <article class="item-card" data-search="меркурий — кухня блюда на компанию стейк  5 990 hit" data-moods="company,hot">
+                <div class="item-thumb"><img src="assets/steak.jpg" alt="Стейк" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Стейк</h4>
+                      <div class="item-badges"><span class="badge hit">HIT</span></div>
+                    </div>
+                    <div class="item-price">5 990 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Стейк|0" aria-label="Добавить Стейк">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня блюда на компанию томлёные рёбра  4 990 " data-moods="company,hot">
+                <div class="item-thumb"><img src="assets/company-feast.jpg" alt="Томлёные рёбра" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Томлёные рёбра</h4>
+                      
+                    </div>
+                    <div class="item-price">4 990 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Томлёные рёбра|0" aria-label="Добавить Томлёные рёбра">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="item-card" data-search="меркурий — кухня блюда на компанию манты  3 500 " data-moods="company,hot">
+                <div class="item-thumb"><img src="assets/steak.jpg" alt="Манты" loading="lazy"></div>
+                <div class="item-main">
+                  <div class="item-top">
+                    <div>
+                      <h4 class="item-name">Манты</h4>
+                      
+                    </div>
+                    <div class="item-price">3 500 ₸</div>
+                  </div>
+                  
+                  <div class="item-bottom">
+                    <span class="item-volume">порция</span>
+                         <button type="button" class="item-add" data-key="kitchen|Манты|0" aria-label="Добавить Манты">+</button>
+                  </div>
+                </div>
+              </article>
+          </div>
+        </div>
+    </section></div>
+        <div class="no-results" id="no-results"><p>Ничего не нашлось. Попробуй другой фильтр или запрос ✦</p></div>
+      </div>
+    </section>
+
+    <!-- ==================== ФОТОГАЛЕРЕЯ ==================== -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">ВКУС И АТМОСФЕРА</div>
+          <h2 class="section-title">Смотри, что подаём</h2>
+          <p class="section-desc">Нажми на фото, чтобы рассмотреть поближе.</p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid">
+      <button type="button" class="gallery-tile" data-img="assets/hero-bar.jpg" data-cap="Атмосфера «Меркурия»" aria-label="Открыть фото: Атмосфера «Меркурия»">
+        <img src="assets/hero-bar.jpg" alt="Атмосфера «Меркурия»" loading="lazy">
+        <span>Атмосфера «Меркурия»</span>
+      </button>
+      <button type="button" class="gallery-tile" data-img="assets/beer-draft.jpg" data-cap="Пиво разливное" aria-label="Открыть фото: Пиво разливное">
+        <img src="assets/beer-draft.jpg" alt="Пиво разливное" loading="lazy">
+        <span>Пиво разливное</span>
+      </button>
+      <button type="button" class="gallery-tile" data-img="assets/shots.jpg" data-cap="Шоты и крепкий алкоголь" aria-label="Открыть фото: Шоты и крепкий алкоголь">
+        <img src="assets/shots.jpg" alt="Шоты и крепкий алкоголь" loading="lazy">
+        <span>Шоты и крепкий алкоголь</span>
+      </button>
+      <button type="button" class="gallery-tile" data-img="assets/soup-shurpa.jpg" data-cap="Шурпа с говядиной" aria-label="Открыть фото: Шурпа с говядиной">
+        <img src="assets/soup-shurpa.jpg" alt="Шурпа с говядиной" loading="lazy">
+        <span>Шурпа с говядиной</span>
+      </button>
+      <button type="button" class="gallery-tile" data-img="assets/sausages-beer.jpg" data-cap="Сеты к пенному" aria-label="Открыть фото: Сеты к пенному">
+        <img src="assets/sausages-beer.jpg" alt="Сеты к пенному" loading="lazy">
+        <span>Сеты к пенному</span>
+      </button>
+      <button type="button" class="gallery-tile" data-img="assets/wings.jpg" data-cap="Закуски к пиву" aria-label="Открыть фото: Закуски к пиву">
+        <img src="assets/wings.jpg" alt="Закуски к пиву" loading="lazy">
+        <span>Закуски к пиву</span>
+      </button>
+      <button type="button" class="gallery-tile" data-img="assets/fish.jpg" data-cap="Жареный сазан" aria-label="Открыть фото: Жареный сазан">
+        <img src="assets/fish.jpg" alt="Жареный сазан" loading="lazy">
+        <span>Жареный сазан</span>
+      </button>
+      <button type="button" class="gallery-tile" data-img="assets/salad.jpg" data-cap="Салаты" aria-label="Открыть фото: Салаты">
+        <img src="assets/salad.jpg" alt="Салаты" loading="lazy">
+        <span>Салаты</span>
+      </button>
+      <button type="button" class="gallery-tile" data-img="assets/company-feast.jpg" data-cap="Для компании" aria-label="Открыть фото: Для компании">
+        <img src="assets/company-feast.jpg" alt="Для компании" loading="lazy">
+        <span>Для компании</span>
+      </button>
+      <button type="button" class="gallery-tile" data-img="assets/hero-cocktails.jpg" data-cap="Вечер в «Меркурии»" aria-label="Открыть фото: Вечер в «Меркурии»">
+        <img src="assets/hero-cocktails.jpg" alt="Вечер в «Меркурии»" loading="lazy">
+        <span>Вечер в «Меркурии»</span>
+      </button></div>
+      </div>
+    </section>
+
+    <!-- ==================== КОНТАКТЫ ==================== -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div>
+            <div class="section-kicker">ЖДЁМ В «МЕРКУРИИ»</div>
+            <h2 class="section-title">Столик или барная стойка</h2>
+            <p class="section-desc">Позвони, чтобы забронировать стол для компании, или заходи просто так — разливное всегда холодное.</p>
+            <div class="contact-buttons">
+              <a class="btn btn-primary" data-phone-href="0" href="tel:+77785858181">Позвонить и забронировать</a>
+              <a class="btn btn-ghost" data-map href="https://www.google.com/maps/search/?api=1&query=%D0%90%D1%81%D1%82%D0%B0%D0%BD%D0%B0%2C%20E-15%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%203">Построить маршрут ↗</a>
+            </div>
+          </div>
+          <div class="contact-list">
+            <div class="contact-row"><small>Адрес</small><strong data-address>Астана, E-15 улица, 3</strong></div>
+            <div class="contact-row"><small>Телефон для брони</small><a data-phone="0" href="tel:+77785858181">+7-778-585-8181</a></div>
+            <div class="contact-row"><small>Администратор</small><a data-phone="1" href="tel:+77753540585">+7-775-354-05-85</a></div>
+            <div class="contact-row"><small>Часы работы</small><strong data-hours>Ежедневно · 16:30 — 03:00</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== QR-КОД В САМОМ КОНЦЕ ==================== -->
+    <footer class="qr-end" id="qr">
+      <div class="container">
+        <div class="qr-layout">
+          <div class="qr-copy">
+            <div class="section-kicker">MERCURYBAR В КАРМАНЕ</div>
+            <h2>Один взгляд —<br>всё меню под рукой</h2>
+            <p>Наведи камеру телефона на QR-код: откроется сайт «Меркурия» с барной картой и кухней. Скачай код, чтобы распечатать для столиков, или отправь друзьям.</p>
+            <div class="qr-url" id="qr-url">https://mercurybar.kz</div>
+            <div class="qr-actions">
+              <button class="btn btn-primary" type="button" id="qr-download">Скачать QR (PNG)</button>
+              <button class="btn btn-ghost" type="button" id="qr-copy">Скопировать ссылку</button>
+            </div>
+          </div>
+          <div class="qr-card-wrap">
+            <div class="qr-card">
+              <div id="qr-box" aria-label="QR-код сайта mercurybar"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 208" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="qrcode-title qrcode-description"><title id="qrcode-title">mercurybar — QR-код</title><description id="qrcode-description">QR-код сайта https://mercurybar.kz/</description><rect width="100%" height="100%" fill="white" cx="0" cy="0"></rect><path d="M4,4l8,0 0,8 -8,0 0,-8z M12,4l8,0 0,8 -8,0 0,-8z M20,4l8,0 0,8 -8,0 0,-8z M28,4l8,0 0,8 -8,0 0,-8z M36,4l8,0 0,8 -8,0 0,-8z M44,4l8,0 0,8 -8,0 0,-8z M52,4l8,0 0,8 -8,0 0,-8z M76,4l8,0 0,8 -8,0 0,-8z M92,4l8,0 0,8 -8,0 0,-8z M100,4l8,0 0,8 -8,0 0,-8z M108,4l8,0 0,8 -8,0 0,-8z M148,4l8,0 0,8 -8,0 0,-8z M156,4l8,0 0,8 -8,0 0,-8z M164,4l8,0 0,8 -8,0 0,-8z M172,4l8,0 0,8 -8,0 0,-8z M180,4l8,0 0,8 -8,0 0,-8z M188,4l8,0 0,8 -8,0 0,-8z M196,4l8,0 0,8 -8,0 0,-8z M4,12l8,0 0,8 -8,0 0,-8z M52,12l8,0 0,8 -8,0 0,-8z M68,12l8,0 0,8 -8,0 0,-8z M84,12l8,0 0,8 -8,0 0,-8z M92,12l8,0 0,8 -8,0 0,-8z M108,12l8,0 0,8 -8,0 0,-8z M132,12l8,0 0,8 -8,0 0,-8z M148,12l8,0 0,8 -8,0 0,-8z M196,12l8,0 0,8 -8,0 0,-8z M4,20l8,0 0,8 -8,0 0,-8z M20,20l8,0 0,8 -8,0 0,-8z M28,20l8,0 0,8 -8,0 0,-8z M36,20l8,0 0,8 -8,0 0,-8z M52,20l8,0 0,8 -8,0 0,-8z M68,20l8,0 0,8 -8,0 0,-8z M92,20l8,0 0,8 -8,0 0,-8z M124,20l8,0 0,8 -8,0 0,-8z M148,20l8,0 0,8 -8,0 0,-8z M164,20l8,0 0,8 -8,0 0,-8z M172,20l8,0 0,8 -8,0 0,-8z M180,20l8,0 0,8 -8,0 0,-8z M196,20l8,0 0,8 -8,0 0,-8z M4,28l8,0 0,8 -8,0 0,-8z M20,28l8,0 0,8 -8,0 0,-8z M28,28l8,0 0,8 -8,0 0,-8z M36,28l8,0 0,8 -8,0 0,-8z M52,28l8,0 0,8 -8,0 0,-8z M68,28l8,0 0,8 -8,0 0,-8z M76,28l8,0 0,8 -8,0 0,-8z M84,28l8,0 0,8 -8,0 0,-8z M92,28l8,0 0,8 -8,0 0,-8z M108,28l8,0 0,8 -8,0 0,-8z M116,28l8,0 0,8 -8,0 0,-8z M132,28l8,0 0,8 -8,0 0,-8z M148,28l8,0 0,8 -8,0 0,-8z M164,28l8,0 0,8 -8,0 0,-8z M172,28l8,0 0,8 -8,0 0,-8z M180,28l8,0 0,8 -8,0 0,-8z M196,28l8,0 0,8 -8,0 0,-8z M4,36l8,0 0,8 -8,0 0,-8z M20,36l8,0 0,8 -8,0 0,-8z M28,36l8,0 0,8 -8,0 0,-8z M36,36l8,0 0,8 -8,0 0,-8z M52,36l8,0 0,8 -8,0 0,-8z M92,36l8,0 0,8 -8,0 0,-8z M100,36l8,0 0,8 -8,0 0,-8z M108,36l8,0 0,8 -8,0 0,-8z M132,36l8,0 0,8 -8,0 0,-8z M148,36l8,0 0,8 -8,0 0,-8z M164,36l8,0 0,8 -8,0 0,-8z M172,36l8,0 0,8 -8,0 0,-8z M180,36l8,0 0,8 -8,0 0,-8z M196,36l8,0 0,8 -8,0 0,-8z M4,44l8,0 0,8 -8,0 0,-8z M52,44l8,0 0,8 -8,0 0,-8z M84,44l8,0 0,8 -8,0 0,-8z M92,44l8,0 0,8 -8,0 0,-8z M108,44l8,0 0,8 -8,0 0,-8z M116,44l8,0 0,8 -8,0 0,-8z M148,44l8,0 0,8 -8,0 0,-8z M196,44l8,0 0,8 -8,0 0,-8z M4,52l8,0 0,8 -8,0 0,-8z M12,52l8,0 0,8 -8,0 0,-8z M20,52l8,0 0,8 -8,0 0,-8z M28,52l8,0 0,8 -8,0 0,-8z M36,52l8,0 0,8 -8,0 0,-8z M44,52l8,0 0,8 -8,0 0,-8z M52,52l8,0 0,8 -8,0 0,-8z M68,52l8,0 0,8 -8,0 0,-8z M84,52l8,0 0,8 -8,0 0,-8z M100,52l8,0 0,8 -8,0 0,-8z M116,52l8,0 0,8 -8,0 0,-8z M132,52l8,0 0,8 -8,0 0,-8z M148,52l8,0 0,8 -8,0 0,-8z M156,52l8,0 0,8 -8,0 0,-8z M164,52l8,0 0,8 -8,0 0,-8z M172,52l8,0 0,8 -8,0 0,-8z M180,52l8,0 0,8 -8,0 0,-8z M188,52l8,0 0,8 -8,0 0,-8z M196,52l8,0 0,8 -8,0 0,-8z M68,60l8,0 0,8 -8,0 0,-8z M92,60l8,0 0,8 -8,0 0,-8z M124,60l8,0 0,8 -8,0 0,-8z M4,68l8,0 0,8 -8,0 0,-8z M52,68l8,0 0,8 -8,0 0,-8z M68,68l8,0 0,8 -8,0 0,-8z M100,68l8,0 0,8 -8,0 0,-8z M108,68l8,0 0,8 -8,0 0,-8z M116,68l8,0 0,8 -8,0 0,-8z M124,68l8,0 0,8 -8,0 0,-8z M140,68l8,0 0,8 -8,0 0,-8z M148,68l8,0 0,8 -8,0 0,-8z M172,68l8,0 0,8 -8,0 0,-8z M180,68l8,0 0,8 -8,0 0,-8z M188,68l8,0 0,8 -8,0 0,-8z M4,76l8,0 0,8 -8,0 0,-8z M20,76l8,0 0,8 -8,0 0,-8z M36,76l8,0 0,8 -8,0 0,-8z M44,76l8,0 0,8 -8,0 0,-8z M68,76l8,0 0,8 -8,0 0,-8z M84,76l8,0 0,8 -8,0 0,-8z M100,76l8,0 0,8 -8,0 0,-8z M108,76l8,0 0,8 -8,0 0,-8z M116,76l8,0 0,8 -8,0 0,-8z M124,76l8,0 0,8 -8,0 0,-8z M156,76l8,0 0,8 -8,0 0,-8z M164,76l8,0 0,8 -8,0 0,-8z M172,76l8,0 0,8 -8,0 0,-8z M180,76l8,0 0,8 -8,0 0,-8z M188,76l8,0 0,8 -8,0 0,-8z M12,84l8,0 0,8 -8,0 0,-8z M20,84l8,0 0,8 -8,0 0,-8z M52,84l8,0 0,8 -8,0 0,-8z M60,84l8,0 0,8 -8,0 0,-8z M84,84l8,0 0,8 -8,0 0,-8z M92,84l8,0 0,8 -8,0 0,-8z M108,84l8,0 0,8 -8,0 0,-8z M124,84l8,0 0,8 -8,0 0,-8z M132,84l8,0 0,8 -8,0 0,-8z M140,84l8,0 0,8 -8,0 0,-8z M148,84l8,0 0,8 -8,0 0,-8z M156,84l8,0 0,8 -8,0 0,-8z M172,84l8,0 0,8 -8,0 0,-8z M188,84l8,0 0,8 -8,0 0,-8z M196,84l8,0 0,8 -8,0 0,-8z M4,92l8,0 0,8 -8,0 0,-8z M12,92l8,0 0,8 -8,0 0,-8z M20,92l8,0 0,8 -8,0 0,-8z M28,92l8,0 0,8 -8,0 0,-8z M44,92l8,0 0,8 -8,0 0,-8z M60,92l8,0 0,8 -8,0 0,-8z M68,92l8,0 0,8 -8,0 0,-8z M76,92l8,0 0,8 -8,0 0,-8z M84,92l8,0 0,8 -8,0 0,-8z M100,92l8,0 0,8 -8,0 0,-8z M116,92l8,0 0,8 -8,0 0,-8z M140,92l8,0 0,8 -8,0 0,-8z M148,92l8,0 0,8 -8,0 0,-8z M156,92l8,0 0,8 -8,0 0,-8z M164,92l8,0 0,8 -8,0 0,-8z M172,92l8,0 0,8 -8,0 0,-8z M196,92l8,0 0,8 -8,0 0,-8z M20,100l8,0 0,8 -8,0 0,-8z M36,100l8,0 0,8 -8,0 0,-8z M52,100l8,0 0,8 -8,0 0,-8z M76,100l8,0 0,8 -8,0 0,-8z M84,100l8,0 0,8 -8,0 0,-8z M92,100l8,0 0,8 -8,0 0,-8z M148,100l8,0 0,8 -8,0 0,-8z M156,100l8,0 0,8 -8,0 0,-8z M196,100l8,0 0,8 -8,0 0,-8z M4,108l8,0 0,8 -8,0 0,-8z M20,108l8,0 0,8 -8,0 0,-8z M28,108l8,0 0,8 -8,0 0,-8z M36,108l8,0 0,8 -8,0 0,-8z M60,108l8,0 0,8 -8,0 0,-8z M100,108l8,0 0,8 -8,0 0,-8z M108,108l8,0 0,8 -8,0 0,-8z M116,108l8,0 0,8 -8,0 0,-8z M124,108l8,0 0,8 -8,0 0,-8z M132,108l8,0 0,8 -8,0 0,-8z M140,108l8,0 0,8 -8,0 0,-8z M156,108l8,0 0,8 -8,0 0,-8z M188,108l8,0 0,8 -8,0 0,-8z M4,116l8,0 0,8 -8,0 0,-8z M20,116l8,0 0,8 -8,0 0,-8z M52,116l8,0 0,8 -8,0 0,-8z M68,116l8,0 0,8 -8,0 0,-8z M108,116l8,0 0,8 -8,0 0,-8z M124,116l8,0 0,8 -8,0 0,-8z M148,116l8,0 0,8 -8,0 0,-8z M156,116l8,0 0,8 -8,0 0,-8z M164,116l8,0 0,8 -8,0 0,-8z M172,116l8,0 0,8 -8,0 0,-8z M188,116l8,0 0,8 -8,0 0,-8z M196,116l8,0 0,8 -8,0 0,-8z M4,124l8,0 0,8 -8,0 0,-8z M20,124l8,0 0,8 -8,0 0,-8z M28,124l8,0 0,8 -8,0 0,-8z M44,124l8,0 0,8 -8,0 0,-8z M60,124l8,0 0,8 -8,0 0,-8z M84,124l8,0 0,8 -8,0 0,-8z M100,124l8,0 0,8 -8,0 0,-8z M116,124l8,0 0,8 -8,0 0,-8z M124,124l8,0 0,8 -8,0 0,-8z M132,124l8,0 0,8 -8,0 0,-8z M156,124l8,0 0,8 -8,0 0,-8z M172,124l8,0 0,8 -8,0 0,-8z M180,124l8,0 0,8 -8,0 0,-8z M196,124l8,0 0,8 -8,0 0,-8z M4,132l8,0 0,8 -8,0 0,-8z M20,132l8,0 0,8 -8,0 0,-8z M28,132l8,0 0,8 -8,0 0,-8z M52,132l8,0 0,8 -8,0 0,-8z M60,132l8,0 0,8 -8,0 0,-8z M100,132l8,0 0,8 -8,0 0,-8z M108,132l8,0 0,8 -8,0 0,-8z M124,132l8,0 0,8 -8,0 0,-8z M132,132l8,0 0,8 -8,0 0,-8z M140,132l8,0 0,8 -8,0 0,-8z M148,132l8,0 0,8 -8,0 0,-8z M156,132l8,0 0,8 -8,0 0,-8z M164,132l8,0 0,8 -8,0 0,-8z M180,132l8,0 0,8 -8,0 0,-8z M68,140l8,0 0,8 -8,0 0,-8z M84,140l8,0 0,8 -8,0 0,-8z M108,140l8,0 0,8 -8,0 0,-8z M124,140l8,0 0,8 -8,0 0,-8z M132,140l8,0 0,8 -8,0 0,-8z M164,140l8,0 0,8 -8,0 0,-8z M4,148l8,0 0,8 -8,0 0,-8z M12,148l8,0 0,8 -8,0 0,-8z M20,148l8,0 0,8 -8,0 0,-8z M28,148l8,0 0,8 -8,0 0,-8z M36,148l8,0 0,8 -8,0 0,-8z M44,148l8,0 0,8 -8,0 0,-8z M52,148l8,0 0,8 -8,0 0,-8z M76,148l8,0 0,8 -8,0 0,-8z M84,148l8,0 0,8 -8,0 0,-8z M100,148l8,0 0,8 -8,0 0,-8z M132,148l8,0 0,8 -8,0 0,-8z M148,148l8,0 0,8 -8,0 0,-8z M164,148l8,0 0,8 -8,0 0,-8z M196,148l8,0 0,8 -8,0 0,-8z M4,156l8,0 0,8 -8,0 0,-8z M52,156l8,0 0,8 -8,0 0,-8z M76,156l8,0 0,8 -8,0 0,-8z M84,156l8,0 0,8 -8,0 0,-8z M92,156l8,0 0,8 -8,0 0,-8z M116,156l8,0 0,8 -8,0 0,-8z M124,156l8,0 0,8 -8,0 0,-8z M132,156l8,0 0,8 -8,0 0,-8z M164,156l8,0 0,8 -8,0 0,-8z M4,164l8,0 0,8 -8,0 0,-8z M20,164l8,0 0,8 -8,0 0,-8z M28,164l8,0 0,8 -8,0 0,-8z M36,164l8,0 0,8 -8,0 0,-8z M52,164l8,0 0,8 -8,0 0,-8z M76,164l8,0 0,8 -8,0 0,-8z M92,164l8,0 0,8 -8,0 0,-8z M124,164l8,0 0,8 -8,0 0,-8z M132,164l8,0 0,8 -8,0 0,-8z M140,164l8,0 0,8 -8,0 0,-8z M148,164l8,0 0,8 -8,0 0,-8z M156,164l8,0 0,8 -8,0 0,-8z M164,164l8,0 0,8 -8,0 0,-8z M180,164l8,0 0,8 -8,0 0,-8z M188,164l8,0 0,8 -8,0 0,-8z M196,164l8,0 0,8 -8,0 0,-8z M4,172l8,0 0,8 -8,0 0,-8z M20,172l8,0 0,8 -8,0 0,-8z M28,172l8,0 0,8 -8,0 0,-8z M36,172l8,0 0,8 -8,0 0,-8z M52,172l8,0 0,8 -8,0 0,-8z M84,172l8,0 0,8 -8,0 0,-8z M100,172l8,0 0,8 -8,0 0,-8z M108,172l8,0 0,8 -8,0 0,-8z M116,172l8,0 0,8 -8,0 0,-8z M124,172l8,0 0,8 -8,0 0,-8z M132,172l8,0 0,8 -8,0 0,-8z M140,172l8,0 0,8 -8,0 0,-8z M148,172l8,0 0,8 -8,0 0,-8z M188,172l8,0 0,8 -8,0 0,-8z M196,172l8,0 0,8 -8,0 0,-8z M4,180l8,0 0,8 -8,0 0,-8z M20,180l8,0 0,8 -8,0 0,-8z M28,180l8,0 0,8 -8,0 0,-8z M36,180l8,0 0,8 -8,0 0,-8z M52,180l8,0 0,8 -8,0 0,-8z M76,180l8,0 0,8 -8,0 0,-8z M84,180l8,0 0,8 -8,0 0,-8z M108,180l8,0 0,8 -8,0 0,-8z M116,180l8,0 0,8 -8,0 0,-8z M172,180l8,0 0,8 -8,0 0,-8z M180,180l8,0 0,8 -8,0 0,-8z M196,180l8,0 0,8 -8,0 0,-8z M4,188l8,0 0,8 -8,0 0,-8z M52,188l8,0 0,8 -8,0 0,-8z M100,188l8,0 0,8 -8,0 0,-8z M108,188l8,0 0,8 -8,0 0,-8z M124,188l8,0 0,8 -8,0 0,-8z M132,188l8,0 0,8 -8,0 0,-8z M148,188l8,0 0,8 -8,0 0,-8z M156,188l8,0 0,8 -8,0 0,-8z M164,188l8,0 0,8 -8,0 0,-8z M196,188l8,0 0,8 -8,0 0,-8z M4,196l8,0 0,8 -8,0 0,-8z M12,196l8,0 0,8 -8,0 0,-8z M20,196l8,0 0,8 -8,0 0,-8z M28,196l8,0 0,8 -8,0 0,-8z M36,196l8,0 0,8 -8,0 0,-8z M44,196l8,0 0,8 -8,0 0,-8z M52,196l8,0 0,8 -8,0 0,-8z M68,196l8,0 0,8 -8,0 0,-8z M84,196l8,0 0,8 -8,0 0,-8z M92,196l8,0 0,8 -8,0 0,-8z M100,196l8,0 0,8 -8,0 0,-8z M108,196l8,0 0,8 -8,0 0,-8z M132,196l8,0 0,8 -8,0 0,-8z M172,196l8,0 0,8 -8,0 0,-8z M196,196l8,0 0,8 -8,0 0,-8z " stroke="transparent" fill="black"></path></svg></div>
+              <div class="qr-card-label">MERCURYBAR · ASTANA</div>
+            </div>
+            <div class="qr-caption">Наведи камеру</div>
+          </div>
+        </div>
+
+        <div class="site-footer-end">
+          <span><strong>mercurybar</strong> · Бар «Меркурий», Астана</span>
+          <span data-address>Астана, E-15 улица, 3</span>
+          <span>© <span id="year"></span> mercurybar</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== ПАНЕЛЬ «МОЙ ЗАКАЗ» ==================== -->
+  <div class="tray-bar" id="tray-bar">
+    <span class="tray-count" id="tray-count">0</span>
+    <span class="tray-info"><small>Мой заказ</small><strong id="tray-total">0 ₸</strong></span>
+    <button class="tray-open" type="button" id="tray-open">Открыть список</button>
+  </div>
+
+  <div class="modal-backdrop" id="tray-modal" role="dialog" aria-modal="true" aria-label="Мой заказ">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Мой заказ</h3>
+        <button class="modal-close" type="button" id="modal-close" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body" id="tray-body"></div>
+      <div class="modal-foot">
+        <div class="modal-total"><span>Ориентировочно</span><strong id="tray-total-modal">0 ₸</strong></div>
+        <button class="btn btn-primary" type="button" id="tray-copy">Скопировать список для официанта</button>
+        <a class="btn btn-ghost" data-phone-href="0" href="tel:+77785858181">Позвонить в бар</a>
+        <button class="btn btn-ghost" type="button" id="tray-clear" style="padding:10px;">Очистить</button>
+        <div class="hint">Можно собрать заказ из бара и кухни — всё в одном списке</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Лайтбокс фото -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Фото">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" alt="">
+      <p id="lightbox-cap"></p>
+    </div>
+  </div>
+
+  <!-- Мобильная панель -->
+  <div class="mobile-bar">
+    <a class="btn btn-primary" data-phone-href="0" href="tel:+77785858181">Позвонить</a>
+    <a class="btn btn-ghost" href="#menu">Меню ↑</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="js/qrcode-lib.min.js"></script>
+  <script src="js/menu-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
