@@ -20,7 +20,7 @@ window.MERCURY_CONFIG = {
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=%D0%90%D1%81%D1%82%D0%B0%D0%BD%D0%B0%2C%20E-15%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%203',
   /* Адрес для QR-кода. Если сайт открыт с реального домена, QR сам укажет
      на текущий адрес. Для локального просмотра используется siteUrl. */
-  siteUrl: 'https://mercurybar.kz',
+  siteUrl: 'https://azamatt3456.github.io/mercurybar/',
   useCurrentUrlWhenHosted: true
 };
 
